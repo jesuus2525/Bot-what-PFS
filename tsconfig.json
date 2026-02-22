@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "NodeNext", // Cambia esto a NodeNext o ESNext
+    "moduleResolution": "NodeNext",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": false, // Desactiva esto para que sea menos estricto con los imports
+    "strict": false 
+  }
+}
