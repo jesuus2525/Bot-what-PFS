@@ -3,3 +3,4 @@ auth_info_baileys/
 serviceAccountKey.json
 .env
 dist/
+session_whatsapp_new/
