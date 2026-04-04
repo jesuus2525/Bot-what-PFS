@@ -1,34 +1,16 @@
 import admin from 'firebase-admin';
-import { readFileSync } from 'fs';
+import fs from 'fs';
+console.clear(); // Esto limpia todo el texto previo en la terminal
+const serviceAccountPath = './serviceAccountKey.json';
 
-// Cargamos la llave de Firebase
-const serviceAccount = JSON.parse(
-    readFileSync('./serviceAccountKey.json', 'utf8')
-);
-
-admin.initializeApp({
-    credential: admin.credential.cert(serviceAccount)
-});
-export const db = admin.firestore();
-
-/**
- * Verifica si un usuario ya existe o lo crea si es nuevo
- * @param phone Número de WhatsApp del cliente
- */
-export const checkUserStatus = async (phone: string) => {
-    const userRef = db.collection('clientes').doc(phone);
-    const doc = await userRef.get();
-
-    if (!doc.exists) {
-        // ES CLIENTE NUEVO: Lo registramos
-        await userRef.set({
-            telefono: phone,
-            fechaRegistro: new Date().toISOString(),
-            estado: 'nuevo'
+if (!admin.apps.length) {
+    if (fs.existsSync(serviceAccountPath)) {
+        const serviceAccount = JSON.parse(fs.readFileSync(serviceAccountPath, 'utf8'));
+        admin.initializeApp({
+            credential: admin.credential.cert(serviceAccount)
         });
-        return { isNew: true };
-    } else {
-        // ES CLIENTE ANTIGUO
-        return { isNew: false, data: doc.data() };
+        console.log("✅ Firebase vinculado.");
     }
-};
+}
+
+export const db = admin.firestore();
